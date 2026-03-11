@@ -47,5 +47,5 @@ On Windows 11 24H2+, the desktop composition changed. The tool detects this via 
 
 ## Prerequisites
 
-- .NET 8.0+
+- .NET 10.0+
 - WebView2 Evergreen Runtime (ships with Windows 10/11)

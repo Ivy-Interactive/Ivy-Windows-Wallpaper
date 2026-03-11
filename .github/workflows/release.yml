@@ -14,7 +14,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Extract version from tag
         id: version
@@ -25,12 +25,12 @@ jobs:
         run: >
           dotnet publish src/Ivy.Windows.Wallpaper/Ivy.Windows.Wallpaper.csproj
           --configuration Release
-          --output src/Ivy.Windows.Wallpaper/tools/net8.0/any
+          --output src/Ivy.Windows.Wallpaper/tools/net10.0/any
 
       - name: Create DotnetToolSettings.xml
         shell: bash
         run: |
-          cat > src/Ivy.Windows.Wallpaper/tools/net8.0/any/DotnetToolSettings.xml << 'XML'
+          cat > src/Ivy.Windows.Wallpaper/tools/net10.0/any/DotnetToolSettings.xml << 'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <DotNetCliTool Version="1">
             <Commands>
