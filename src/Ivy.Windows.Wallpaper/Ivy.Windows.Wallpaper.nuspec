@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Ivy.Windows.Wallpaper</id>
+    <version>$version$</version>
+    <authors>AiDotNet</authors>
+    <description>Display a self-contained Ivy web application as your Windows desktop wallpaper</description>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/AiDotNet/Ivy-Windows-Wallpaper</projectUrl>
+    <repository type="git" url="https://github.com/AiDotNet/Ivy-Windows-Wallpaper" />
+    <tags>ivy wallpaper windows desktop webview2</tags>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+  </metadata>
+  <files>
+    <file src="tools\net8.0\any\**" target="tools\net8.0\any" />
+  </files>
+</package>

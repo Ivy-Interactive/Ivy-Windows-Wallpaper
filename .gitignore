@@ -416,3 +416,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Publish output for nuget pack
+src/Ivy.Windows.Wallpaper/tools/
+nupkg/

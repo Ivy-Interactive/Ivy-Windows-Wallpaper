@@ -1,0 +1,61 @@
+name: Publish to NuGet
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Extract version from tag
+        id: version
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        run: >
+          dotnet publish src/Ivy.Windows.Wallpaper/Ivy.Windows.Wallpaper.csproj
+          --configuration Release
+          --output src/Ivy.Windows.Wallpaper/tools/net8.0/any
+
+      - name: Create DotnetToolSettings.xml
+        shell: bash
+        run: |
+          cat > src/Ivy.Windows.Wallpaper/tools/net8.0/any/DotnetToolSettings.xml << 'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <DotNetCliTool Version="1">
+            <Commands>
+              <Command Name="ivy-windows-wallpaper" EntryPoint="Ivy.Windows.Wallpaper.dll" Runner="dotnet" />
+            </Commands>
+          </DotNetCliTool>
+          XML
+
+      - name: Pack
+        run: >
+          dotnet pack src/Ivy.Windows.Wallpaper/Ivy.Windows.Wallpaper.csproj
+          --configuration Release
+          --no-build
+          -p:NuspecProperties="version=${{ steps.version.outputs.VERSION }}"
+          --output nupkg
+
+      - name: Push to NuGet
+        run: >
+          dotnet nuget push nupkg/*.nupkg
+          --api-key ${{ secrets.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: nupkg/*.nupkg
